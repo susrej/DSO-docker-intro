@@ -1,0 +1,33 @@
+name: Publish Docker image
+
+
+on:
+    push:
+        branches:
+            - main
+
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout_repo
+              uses: actions/checkout@v4
+
+        #login to docker hub - settings i githup repot - secrets and variables - skapa token i docker hub
+            - name: Login to Dockerhub
+              uses: docker/login-action@v3
+              with:
+                username: ${{secrets.DOCKERHUB_USERNAME}}
+                password: ${{secrets.DOCKERHUB_TOKEN}} 
+
+            - name: Build and push Docker Image
+              uses: docker/build-push-action@v5
+        #run docker build - t (kommando) eller dockers egna script -name: Build and push Docker image
+        #docker push
+              with: 
+                context: .
+                push: true
+                tags: susrej/dso-docker:latest
+
